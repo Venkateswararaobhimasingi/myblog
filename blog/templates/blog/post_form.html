@@ -1,0 +1,21 @@
+{% extends "blog/base.html" %}
+{% block title %}Task Form{% endblock %}
+
+{% block content %}
+<div class="col-md-6 mx-auto">
+  <div class="glass-card">
+    <h3 class="mb-4 text-center">
+      {% if post %}Edit{% else %}Create{% endif %} Post
+    </h3>
+
+    <form method="post">
+      {% csrf_token %}
+      <input class="form-control mb-3" name="title" placeholder="Title" value="{{ post.title|default:'' }}">
+      <textarea class="form-control mb-3" name="content" rows="6">{{ post.content|default:'' }}</textarea>
+      <div class="text-center">
+        <button class="btn btn-success px-5">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

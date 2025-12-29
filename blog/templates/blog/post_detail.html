@@ -1,0 +1,16 @@
+{% extends "blog/base.html" %}
+{% block title %}TASK Detail{% endblock %}
+
+{% block content %}
+<div class="col-md-8 mx-auto">
+  <div class="glass-card">
+    <h2>{{ post.title }}</h2>
+    <p class="mt-3">{{ post.content }}</p>
+
+    <div class="mt-4 text-end">
+      <a href="{% url 'post_update' post.pk %}" class="btn btn-warning">Edit</a>
+      <a href="{% url 'post_delete' post.pk %}" class="btn btn-danger">Delete</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
